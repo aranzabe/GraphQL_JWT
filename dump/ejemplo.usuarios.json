@@ -1,0 +1,97 @@
+[{
+  "_id": {
+    "$oid": "67990bbace8908f6c453bef1"
+  },
+  "id": 2,
+  "nombre": "Diego",
+  "edad": 21
+},
+{
+  "_id": {
+    "$oid": "67990bc5ce8908f6c453bef2"
+  },
+  "id": 3,
+  "nombre": "Marta",
+  "edad": 21
+},
+{
+  "_id": {
+    "$oid": "67990bc5ce8908f6c453bef3"
+  },
+  "id": 4,
+  "nombre": "Víctor",
+  "edad": 22
+},
+{
+  "_id": {
+    "$oid": "67990c5cce8908f6c453bef5"
+  },
+  "id": 10,
+  "nombre": "Jesús",
+  "edad": 18,
+  "roles": [
+    {
+      "id": 1,
+      "desc": "Admin"
+    },
+    {
+      "id": 2,
+      "desc": "User"
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "679910ba380c3553d52c8163"
+  },
+  "nombre": "Ian",
+  "edad": 19,
+  "id": 1
+},
+{
+  "_id": {
+    "$oid": "679a62ea524c81c5ab6a4a2e"
+  },
+  "id": 9,
+  "nombre": "Marco",
+  "edad": 26
+},
+{
+  "_id": {
+    "$oid": "679a6599524c81c5ab6a4a59"
+  },
+  "id": 27,
+  "nombre": "Antonio",
+  "edad": 26
+},
+{
+  "_id": {
+    "$oid": "67a0f93219449bf3dc9e4529"
+  },
+  "id": 7,
+  "nombre": "Alberto",
+  "edad": 10
+},
+{
+  "_id": {
+    "$oid": "67a138720f91c386a4812200"
+  },
+  "id": 108,
+  "nombre": "Jaime",
+  "edad": 1111
+},
+{
+  "_id": {
+    "$oid": "67a13a5bf3e2ba66224ff9a9"
+  }
+},
+{
+  "_id": {
+    "$oid": "67a13a5bf3e2ba66224ff9ab"
+  }
+},
+{
+  "_id": {
+    "$oid": "67a13a5bf3e2ba66224ff9ad"
+  }
+}]

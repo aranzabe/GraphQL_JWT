@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cliente GraphQL</title>
+</head>
+<body>
+
+  <h1>Cliente GraphQL</h1>
+
+  <button onclick="obtenerPersonas()">Obtener Personas</button>
+  <button onclick="obtenerPersonaPorId()">Obtener Persona por ID</button>
+  <button onclick="agregarPersona()">Agregar Persona</button>
+  <button onclick="eliminarPersona()">Eliminar Persona</button>
+  <button onclick="actualizarPersona()">Actualizar Persona</button>
+  <button onclick="mostrarComentariosAgrupados()">Mostrar Comentarios</button>
+  <button onclick="agregarComentario()">Agregar Comentario</button>
+  <button onclick="mostrarComentariosAgrupadosPorId()">Mostrar Comentarios por ID</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    const TOKEN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjIsInJvbGVzIjpbInByb2ZlIiwiYWx1bW5sImlhdCI6MTc2ODA3Mzk3MiwiZXhwIjoxNzY4MDg4MzcyfQ.YPvdVBZ-bQ0eFwYnUFXFVQ6MhVfpAa15FZSdYA6SJH4"
+    const enviarConsulta = async (query, variables = {}) => {
+      try {
+        const response = await fetch('http://localhost:9090/graphql', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-token': TOKEN
+          },
+          body: JSON.stringify({
+            query,
+            variables,
+          }),
+        });
+
+        const data = await response.json();
+        return data;
+      } catch (error) {
+        console.error('Error al enviar la consulta GraphQL:', error);
+        return { errors: [{ message: 'Error al enviar la consulta GraphQL' }] };
+      }
+    };
+
+    const obtenerPersonas = async () => {
+      const query = `
+        query {
+          personas {
+            id
+            nombre
+            edad
+          }
+        }
+      `;
+      const data = await enviarConsulta(query);
+      mostrarResultado(data);
+    };
+
+    const obtenerPersonaPorId = async () => {
+      const pid = parseInt(prompt('Ingrese el ID de la persona:'));
+      const query = `
+        query($pid: Int!) {
+          persona(pid: $pid) {
+            id
+            nombre
+            edad
+          }
+        }
+      `;
+      const variables = { pid };
+      const data = await enviarConsulta(query, variables);
+      mostrarResultado(data);
+    };
+
+    const agregarPersona = async () => {
+      const id = parseInt(prompt('Ingrese el ID de la persona:'));
+      const nombre = prompt('Ingrese el nombre de la persona:');
+      const edad = parseInt(prompt('Ingrese la edad de la persona:'));
+      const query = `
+        mutation($id: Int!, $nombre: String!, $edad: Int!) {
+          agregarPersona(id: $id, nombre: $nombre, edad: $edad) {
+            id
+            nombre
+            edad
+          }
+        }
+      `;
+      const variables = { id, nombre, edad };
+      const data = await enviarConsulta(query, variables);
+      mostrarResultado(data);
+    };
+
+    const eliminarPersona = async () => {
+      const id = parseInt(prompt('Ingrese el ID de la persona a eliminar:'));
+      const query = `
+        mutation($id: Int!) {
+          eliminarPersona(id: $id)
+        }
+      `;
+      const variables = { id };
+      const data = await enviarConsulta(query, variables);
+      mostrarResultado(data);
+    };
+
+    const actualizarPersona = async () => {
+      const id = parseInt(prompt('Ingrese el ID de la persona a actualizar:'));
+      const nombre = prompt('Ingrese el nuevo nombre de la persona:');
+      const edad = parseInt(prompt('Ingrese la nueva edad de la persona:'));
+      const query = `
+        mutation($id: Int!, $nombre: String, $edad: Int) {
+          actualizarPersona(id: $id, nombre: $nombre, edad: $edad) {
+            id
+            nombre
+            edad
+          }
+        }
+      `;
+      const variables = { id, nombre, edad };
+      const data = await enviarConsulta(query, variables);
+      mostrarResultado(data);
+    };
+
+    const mostrarResultado = (data) => {
+      const resultadoDiv = document.getElementById('resultado');
+      if (data.errors) {
+        resultadoDiv.innerHTML = `Error: ${JSON.stringify(data.errors, null, 2)}`;
+      } else {
+        resultadoDiv.innerHTML = JSON.stringify(data.data, null, 2);
+      }
+    };
+  </script>
+
+</body>
+</html>

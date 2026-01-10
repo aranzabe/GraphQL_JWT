@@ -1,0 +1,143 @@
+[{
+  "_id": {
+    "$oid": "6799f79afa1ebd2be2122caa"
+  },
+  "comment": "Me gusta mucho mucho Mongo",
+  "idU": 1,
+  "likes": 4,
+  "timestamp": {
+    "$date": "2025-01-29T17:24:57.236Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6799f839fa1ebd2be2122cab"
+  },
+  "comment": "Bueno mucho... es una forma de hablar",
+  "idU": 1,
+  "likes": 3,
+  "timestamp": {
+    "$date": "2025-01-29T17:24:57.236Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6799f84bfa1ebd2be2122cac"
+  },
+  "comment": "A mí no tanto.",
+  "idU": 2,
+  "likes": 2,
+  "timestamp": {
+    "$date": "2025-01-29T17:24:57.236Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6799f85efa1ebd2be2122cad"
+  },
+  "comment": "Echo de menos PhpMyAdmin",
+  "idU": 3,
+  "likes": 1,
+  "timestamp": {
+    "$date": "2025-01-29T17:24:57.236Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6799fa06fa1ebd2be2122cc6"
+  },
+  "comment": "Bueno, quizá un poco.",
+  "idU": 2,
+  "likes": 3,
+  "timestamp": {
+    "$date": "2025-01-29T17:24:57.236Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6799fa26fa1ebd2be2122cc7"
+  },
+  "comment": "Que no, que no me gusta, era broma.",
+  "idU": 2,
+  "likes": 2,
+  "timestamp": {
+    "$date": "2025-01-29T17:24:57.236Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6799fa44fa1ebd2be2122cc8"
+  },
+  "comment": "A mí, si es back... lo que sea.",
+  "idU": 4,
+  "likes": 8,
+  "timestamp": {
+    "$date": "2025-01-29T17:24:57.236Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "679a6469524c81c5ab6a4a4d"
+  },
+  "idU": 10,
+  "comment": "... tardecitas de paseo.",
+  "likes": 0,
+  "timestamp": {
+    "$date": "2025-01-29T17:24:57.236Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "679a655a524c81c5ab6a4a55"
+  },
+  "idU": 10,
+  "comment": "Mañanitas de niebla...",
+  "likes": 0,
+  "timestamp": {
+    "$date": "2025-01-29T17:28:58.966Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "679a65ce524c81c5ab6a4a63"
+  },
+  "idU": 27,
+  "comment": "Mañanitas de lluvia es...",
+  "likes": 0,
+  "timestamp": {
+    "$date": "2025-01-29T17:30:54.726Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67a0f80019449bf3dc9e4518"
+  },
+  "idU": 16,
+  "comment": "Comentario desde GQL",
+  "likes": 0,
+  "timestamp": {
+    "$date": "2025-02-03T17:08:16.649Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67a13a2ff3e2ba66224ff9a7"
+  },
+  "idU": 108,
+  "comment": "Un comentario",
+  "likes": 0,
+  "timestamp": {
+    "$date": "2025-02-03T21:50:39.840Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67a1441ef620bba2b2e1639d"
+  },
+  "idU": 108,
+  "comment": "Borramwnsdfnk",
+  "likes": 0,
+  "timestamp": {
+    "$date": "2025-02-03T22:33:02.728Z"
+  }
+}]

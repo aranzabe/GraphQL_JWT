@@ -1,0 +1,298 @@
+{
+	"info": {
+		"_postman_id": "e58141b5-f8a1-4c14-8b9d-1565978cd4b6",
+		"name": "GraphQL y Mongoose y JWT",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "14427278"
+	},
+	"item": [
+		{
+			"name": "personas Consultar",
+			"request": {
+				"auth": {
+					"type": "apikey"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-token",
+						"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjIsInJvbGVzIjpbInByb2ZlIiwiYWx1bW5vIl0sImlhdCI6MTc2ODA3Mzk3MiwiZXhwIjoxNzY4MDg4MzcyfQ.YPvdVBZ-bQ0eFwYnUFXFVQ6MhVfpAa15FZSdYA6SJH4",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "graphql",
+					"graphql": {
+						"query": "query {\n  personas {\n    id\n    nombre\n    edad\n  }\n}",
+						"variables": ""
+					}
+				},
+				"url": {
+					"raw": "localhost:9090/graphql",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "persona id Consultar",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-token",
+						"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjIsInJvbGVzIjpbInByb2ZlIiwiYWx1bW5vIl0sImlhdCI6MTc2ODA3Mzk3MiwiZXhwIjoxNzY4MDg4MzcyfQ.YPvdVBZ-bQ0eFwYnUFXFVQ6MhVfpAa15FZSdYA6SJH4",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "graphql",
+					"graphql": {
+						"query": "query ExampleQuery($pid: Int!) {\n   persona(pid: $pid) {\n    id\n    nombre\n    edad\n  }\n}\n",
+						"variables": "{\n  \"pid\": 2\n}"
+					}
+				},
+				"url": {
+					"raw": "localhost:9090/graphql",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "persona id Eliminar",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "graphql",
+					"graphql": {
+						"query": "mutation EliminarPersona($eliminarPersonaId: Int!) {\n  eliminarPersona(id: $eliminarPersonaId)\n}\n",
+						"variables": "{\n  \"eliminarPersonaId\": 7\n}"
+					}
+				},
+				"url": {
+					"raw": "localhost:9090/graphql",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "persona Añadir",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "graphql",
+					"graphql": {
+						"query": "mutation AgregarPersona($id:Int!, $nombre: String!, $edad: Int!) {\n  agregarPersona(id: $id, nombre: $nombre, edad: $edad) {\n    id\n    nombre\n    edad\n  }\n}\n",
+						"variables": "{\n  \"id\": 7,\n  \"nombre\":\"DAW1\",\n  \"edad\":18\n}"
+					}
+				},
+				"url": {
+					"raw": "localhost:9090/graphql",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "persona Actualizar",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "graphql",
+					"graphql": {
+						"query": "mutation ActualizarPersona($id: Int!, $nombre: String, $edad: Int) {\n  actualizarPersona(id: $id, nombre: $nombre, edad: $edad) {\n    id\n    nombre\n    edad\n  }\n}\n",
+						"variables": "{\n  \"id\": 7,\n  \"nombre\":\"DAW1 GQbvb\",\n  \"edad\":180\n}"
+					}
+				},
+				"url": {
+					"raw": "localhost:9090/graphql",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "comentarios de personas",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-token",
+						"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjQsInJvbGVzIjpbInByb2ZlIiwiYWx1bW5vIl0sImlhdCI6MTczODY5Mzc5MSwiZXhwIjoxNzM4NzA4MTkxfQ.54O_wP-lUwLRj5g-GIIep_jDMhtK5G7iV2xNqVasdc8",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "graphql",
+					"graphql": {
+						"query": "query ComentariosAsignados {\n  comentariosAsignados {\n    _id  # Nombre del usuario agrupado\n    comentarios {\n      idU\n      comment\n      timestamp \n    }\n  }\n}",
+						"variables": ""
+					}
+				},
+				"url": {
+					"raw": "localhost:9090/graphql",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "agregar comentarios",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-token",
+						"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjQsInJvbGVzIjpbInByb2ZlIiwiYWx1bW5vIl0sImlhdCI6MTczODY5Mzc5MSwiZXhwIjoxNzM4NzA4MTkxfQ.54O_wP-lUwLRj5g-GIIep_jDMhtK5G7iV2xNqVasdc8",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "graphql",
+					"graphql": {
+						"query": "mutation AddComentario($idU:Int!, $comment: String!) {\n  agregarComentario(idU: $idU, comment: $comment) {\n    idU\n    comment\n  }\n}\n\n\n",
+						"variables": "{\n    \"idU\":2,\n    \"comment\":\"Comentario añadido\"\n}"
+					}
+				},
+				"url": {
+					"raw": "localhost:9090/graphql",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "api",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "graphql",
+					"graphql": {
+						"query": "mutation ActualizarPersona($id: Int!, $nombre: String, $edad: Int) {\n  actualizarPersona(id: $id, nombre: $nombre, edad: $edad) {\n    id\n    nombre\n    edad\n  }\n}\n",
+						"variables": "{\n  \"id\": 2,\n  \"nombre\":\"DAW1\",\n  \"edad\":180\n}"
+					}
+				},
+				"url": {
+					"raw": "localhost:9090/api/usuarios",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"api",
+						"usuarios"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "api",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n            \"nombre\": \"Desde api\",\n            \"edad\": 18,\n            \"id\": 90\n        }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:9090/api/usuarios",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"api",
+						"usuarios"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": 2,\n    \"nombre\": \"Carlos\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:9090/api/auth/login",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
