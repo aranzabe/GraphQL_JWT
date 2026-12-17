@@ -1,10 +1,11 @@
 import mongoose from 'mongoose';
 
 const userSchema = new mongoose.Schema({
-    id: { type: Number},
+    id: { type: Number },
     nombre: { type: String },
-    edad: { type: Number }
-}, { collection: 'usuarios' , versionKey: false });
+    edad: { type: Number },
+    roles: { type: Array, default: [] }
+}, { collection: 'usuarios', versionKey: false });
 
 const UserModel = mongoose.model('User', userSchema);
 

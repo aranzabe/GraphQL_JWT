@@ -5,7 +5,7 @@ import mongoose from "mongoose";
 mongoose.set('strictQuery', false);
 import { ApolloServer } from '@apollo/server';
 // import { expressMiddleware } from '@apollo/server/express'
-import { expressMiddleware } from '@as-integrations/express4';
+import { expressMiddleware } from '@as-integrations/express5';
 import typeDefs from '../typeDefs/typeDefs.js';
 import resolvers from '../resolvers/resolvers.js';
 import {router as userRoutes} from '../routes/userRoutes.js';
@@ -51,19 +51,19 @@ class Server {
                     },
                 },
             ]
-            // ,
-            // context: async ({ req }) => {
-            //     console.log('Token recibido:', req.headers['x-token']);
-            //     console.log('Contexto GraphQL: Iniciando validación de JWT');
-            //     try {          
-            //         const context = await validarJWT_GQL({ req });  // Validamos el token
-            //         console.log('Contexto GraphQL: Contexto validado');
-            //         return context;
-            //     } catch (error) {
-            //         console.log('Error en la validación JWT:', error.message);
-            //         throw new Error(error.message);  // Si el token no es válido, lanzamos el error
-            //     }
-            // },
+            ,
+            context: async ({ req }) => {
+                console.log('Token recibido:', req.headers['x-token']);
+                console.log('Contexto GraphQL: Iniciando validación de JWT');
+                try {          
+                    const context = await validarJWT_GQL({ req });  // Validamos el token
+                    console.log('Contexto GraphQL: Contexto validado');
+                    return context;
+                } catch (error) {
+                    console.log('Error en la validación JWT:', error.message);
+                    throw new Error(error.message);  // Si el token no es válido, lanzamos el error
+                }
+            },
         });
     }
 

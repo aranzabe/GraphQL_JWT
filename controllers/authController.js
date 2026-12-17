@@ -6,7 +6,7 @@ export const login = async (req, res = response) => {
     const { id, nombre } = req.body;  //Es un login un poco pichulero. Como he aprovechado el ejemplo de Mongoose (que no tenía pass) el login se hace con id y nombre.
 
     try {
-        const usuario = await UserModel.findOne({ id, nombre });  //Buscamos por id y nombre
+        const usuario = await UserModel.findOne({ id, nombre }).lean();  //Buscamos por id y nombre
 
         //Verificamos si el usuario existe...
         if (!usuario) {
@@ -14,10 +14,15 @@ export const login = async (req, res = response) => {
             return res.status(400).json({ msg: 'Usuario o nombre incorrecto.' });
         }
 
-        //Generamos el JWT con el id y el rol (en este caso un ejemplo con 'profe' y 'alumno')
-        const token = generarJWT_Roles(usuario.id, ['profe', 'alumno']);  //Aquí podrías ajustar los roles según sea necesario
-        //const token = generarJWT_Roles(usuario.id, ['alumno']); 
-        //const token = generarJWT_Roles(usuario.id, ['profe']); 
+        //Generamos el JWT con el id y los roles del usuario
+        let roles = [];
+        if (usuario.roles && usuario.roles.length > 0) {
+            for (const rol of usuario.roles) {
+                roles.push(rol.desc);
+            }
+        }
+        console.log('Roles del usuario:', roles);
+        const token = generarJWT_Roles(usuario.id, roles);
 
         //Enviamos la respuesta con el usuario y el token
         console.log('Usuario correcto! ' + usuario.nombre);
